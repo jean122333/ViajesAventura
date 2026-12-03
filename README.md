@@ -38,7 +38,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
-DB_NAME=ecotech
+DB_NAME=ViajesAventura
 ```
 En los PC de la universidad el puerto puede ser 3307 en vez de 3306: revisar en el panel de XAMPP.
 
