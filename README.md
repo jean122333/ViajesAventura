@@ -1,59 +1,48 @@
+# Viajes Aventura
 
-# Base temporal para readme.
+Sistema de consola en Python para gestionar destinos, paquetes turísticos y reservas de una agencia de viajes.
+Arquitectura en capas (`domain`, `persistence`, `services`, `menus`), con persistencia en SQLite o MySQL
+y acceso seguro con contraseñas cifradas (bcrypt) y credenciales solo en `.env`.
 
+## Instalación
 
-## Requisitos
-
-- Python 3.10 o superior
-- Para MariaDB: XAMPP (phpMyAdmin)
-
-## Instalación y ejecución
-
-1. Clonar el repositorio y entrar a la carpeta del proyecto:
 ```bash
 git clone https://github.com/jean122333/ViajesAventura.git
 cd ViajesAventura
+cp .env.example .env
 ```
 
-2. Instalar las dependencias:
+Editar `.env` según el motor (`DB_ENGINE=sqlite` o `mysql`).
+
+Generar la clave que cifra el documento de los pasajeros y pegarla en `DATA_KEY` dentro de `.env`:
+
 ```bash
-pip install -r requirements.txt
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-3. Crear el archivo `.env` a partir de la plantilla:
+Recordatorio: Si se pierde la clave, los documentos ya guardados no se pueden recuperar.
+
+## Ejecución
+
+Desde la raíz del proyecto:
+
 ```bash
-cp env.example .env        # en Git Bash
-copy .env.example .env      # en CMD de Windows
+python -m src.create_admin   # una sola vez: crea la cuenta de administrador (pide los datos por pantalla)
+python -m src.main           # inicia el programa
 ```
 
-# PYTHONPATH=src python src/persistencia/crear_bd.py
+Los clientes se registran desde el menú "Registrarse"; el administrador gestiona destinos y paquetes.
 
-4. Elegir el motor en `.env`.
+## Pruebas
 
-
-MariaDB (iniciar MySQL desde XAMPP antes de ejecutar):
-```
-DB_ENGINE=mariadb
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=ViajesAventura
-```
-En los PC de la universidad el puerto puede ser 3307 en vez de 3306: revisar en el panel de XAMPP.
-
-5. Comprobar la conexión (opcional, indica qué corregir si falla):
 ```bash
-python src/diagnostico.py
+python -m unittest
 ```
 
-6. Cargar los datos de prueba y crear las cuentas "admin", "ana" y "luis" (pide una
-   contraseña por cuenta; se puede ejecutar más de una vez sin duplicar ni cambiar cuentas):
-```bash
-python src/semilla_bd.py
-```
+## Estructura
 
-7. Ejecutar el programa (pide usuario y contraseña antes de mostrar el menú):
-```bash
-python src/main.py
-```
+- `src/domain`: clases del negocio (sin SQL).
+- `src/persistence`: acceso a datos (único lugar con SQL).
+- `src/services`: reglas de negocio.
+- `src/menus`: interacción por consola.
+- `tests/`, `docs/`, `sql/`.
