@@ -9,6 +9,7 @@ y acceso seguro con contraseñas cifradas (bcrypt) y credenciales solo en `.env`
 ```bash
 git clone https://github.com/jean122333/ViajesAventura.git
 cd ViajesAventura
+pip install -r requirements.txt
 cp env.example .env
 ```
 
