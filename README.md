@@ -9,7 +9,7 @@ y acceso seguro con contraseñas cifradas (bcrypt) y credenciales solo en `.env`
 ```bash
 git clone https://github.com/jean122333/ViajesAventura.git
 cd ViajesAventura
-cp .env.example .env
+cp env.example .env
 ```
 
 Editar `.env` según el motor (`DB_ENGINE=sqlite` o `mysql`).
