@@ -1,6 +1,6 @@
 """Package menu (admin only): create package, add stages, define departures, view cost/seats."""
 from src.menus import inputs
-from src.menus.common import admin_only, money, run_safely
+from src.menus.common import admin_only, money, run_action
 from src.services import destination_service, package_service
 
 
@@ -124,6 +124,7 @@ def package_menu(user):
         print("0. Volver")
         option = inputs.ask_option("Seleccione una opción", ["1", "2", "3", "4", "0"])
         if option in (None, "0"):
+            inputs.clear_screen()
             return
         actions = {"1": create_package, "2": add_stage, "3": define_departure, "4": view_package_detail}
-        run_safely(actions[option])
+        run_action(actions[option])

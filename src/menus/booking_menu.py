@@ -1,6 +1,6 @@
 """Booking menu (customer): availability, book, history and booking detail."""
 from src.menus import inputs
-from src.menus.common import BOOKING_STATUS_LABELS, money, run_safely
+from src.menus.common import BOOKING_STATUS_LABELS, money, run_action
 from src.services import booking_service, destination_service, package_service
 
 
@@ -115,5 +115,6 @@ def booking_menu(user):
         print("0. Volver")
         option = inputs.ask_option("Seleccione una opción", ["1", "2", "3", "0"])
         if option in (None, "0"):
+            inputs.clear_screen()
             return
-        run_safely(actions[option], user)
+        run_action(actions[option], user)

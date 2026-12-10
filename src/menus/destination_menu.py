@@ -1,6 +1,6 @@
 """Destination menu (admin). Calls only destination_service and inputs."""
 from src.menus import inputs
-from src.menus.common import admin_only, run_safely
+from src.menus.common import admin_only, run_action
 from src.services import destination_service
 
 
@@ -91,6 +91,7 @@ def destination_menu(user):
         print("0. Volver")
         option = inputs.ask_option("Seleccione una opción", ["1", "2", "3", "4", "5", "0"])
         if option in (None, "0"):
+            inputs.clear_screen()
             return
         actions = {
             "1": (create_destination,),
@@ -99,4 +100,4 @@ def destination_menu(user):
             "4": (modify_destination,),
             "5": (withdraw_or_delete_destination,),
         }
-        run_safely(*actions[option])
+        run_action(*actions[option])

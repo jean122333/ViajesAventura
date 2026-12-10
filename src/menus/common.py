@@ -1,6 +1,7 @@
 """Shared menu helpers: Spanish labels for stored English values, money format, error handling."""
 import logging
 
+from src.menus import inputs
 from src.services import permissions
 from src.services.errors import BusinessError
 
@@ -38,3 +39,11 @@ def run_safely(action, *args):
         logger.exception("Unexpected error in %s", getattr(action, "__name__", action))
         print("Ocurrió un error inesperado. Intente nuevamente.")
     return None
+
+
+def run_action(action, *args):
+    """Limpia la pantalla, ejecuta la acción y espera Enter (que vuelve a limpiar)."""
+    inputs.clear_screen()
+    result = run_safely(action, *args)
+    inputs.pause()
+    return result
