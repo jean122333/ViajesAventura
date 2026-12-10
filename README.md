@@ -32,7 +32,7 @@ pip install -r requirements.txt
 
 **2. Crear el archivo `.env`**
 
-Copia `env.example` como `.env` (Windows: `copy env.example .env`).
+Copia `env.example` como `.env` (Windows: `cp env.example .env`).
 
 **3. Elegir la base de datos** (edita `.env`)
 
