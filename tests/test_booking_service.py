@@ -30,7 +30,7 @@ class BookingServiceTest(DestinationServiceTestBase):
 
     @staticmethod
     def _passengers(prefix, count):
-        return [{"name": f"{prefix} {i}", "document": f"{prefix}-{i}"} for i in range(1, count + 1)]
+        return [{"name": f"{prefix} {i}", "document": f"DOC-{prefix}-{i}"} for i in range(1, count + 1)]
 
     def test_mini_challenge_three_seats(self):
         dep = self.departure.id
@@ -69,7 +69,7 @@ class BookingServiceTest(DestinationServiceTestBase):
         self.assertEqual(package_service.package_cost(self.package.id), 150000)
 
     def test_duplicate_document_in_booking_rejected(self):
-        passengers = [{"name": "A", "document": "1"}, {"name": "B", "document": "1"}]
+        passengers = [{"name": "Ana", "document": "DOC-001"}, {"name": "Beto", "document": "DOC-001"}]
         with self.assertRaises(BusinessError):
             booking_service.book(self.ana.id, self.departure.id, passengers)
 
