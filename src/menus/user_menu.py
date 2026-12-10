@@ -1,6 +1,6 @@
 """Register / log in / log out. Calls only authentication and inputs."""
 from src.menus import inputs
-from src.menus.common import run_safely
+from src.menus.common import run_action
 from src.services import authentication
 
 
@@ -48,12 +48,13 @@ def log_out(user):
     """Close the session; always returns None."""
     if user is not None:
         print(f"Sesión cerrada. Hasta pronto, {user.name}.")
+        inputs.pause()
     return None
 
 
 def safe_register():
-    run_safely(register_user)
+    run_action(register_user)
 
 
 def safe_log_in():
-    return run_safely(log_in)
+    return run_action(log_in)
